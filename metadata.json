@@ -1,0 +1,6 @@
+{
+  "name": "TypeNova",
+  "description": "TypeNova – Your Typing Journey Begins Here. An interactive 15-class typing institute teaching complete laptop keyboard mastery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

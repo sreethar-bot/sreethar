@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0B0718;
+    color: #F4F3FF;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile 3D keyboard key depth */
+.key-3d {
+  box-shadow:
+    0 4px 0 0 rgba(10, 8, 28, 0.95),
+    0 6px 14px -2px rgba(5, 4, 18, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 110ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease;
+}
+
+.key-3d-pressed {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 0 rgba(10, 8, 28, 0.95),
+    0 2px 6px -1px rgba(5, 4, 18, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Subtle glass surface */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(24, 18, 52, 0.82) 0%, rgba(14, 18, 42, 0.88) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(196, 181, 253, 0.14);
+}
+
+.glass-panel-elevated {
+  background: linear-gradient(145deg, rgba(31, 23, 66, 0.88) 0%, rgba(16, 22, 52, 0.92) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(196, 181, 253, 0.22);
+  box-shadow: 0 20px 50px -12px rgba(6, 4, 20, 0.75);
+}
+
+/* Star celebration float animation */
+@keyframes starPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(12px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-star-pop {
+  animation: starPop 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-star-pop {
+    animation: none;
+  }
+  .key-3d {
+    transition: none;
+  }
+}
+
+/* Print styles so Certificate prints cleanly */
+@media print {
+  body {
+    background: #0B0718 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+  }
+}
